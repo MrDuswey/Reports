@@ -3,80 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Доклады группы</title>
+  <title>Доклады</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f5f5f5;
       --surface: #ffffff;
-      --surface-hover: #f8fafc;
-      --surface-subtle: #eef2f6;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
+      --surface-2: #efefef;
+      --surface-hover: #f7f7f7;
+      --border: #e4e4e7;
+      --border-strong: #c8c8ce;
 
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: rgba(37, 99, 235, 0.1);
-      --accent-text: #1d4ed8;
+      --text: #111113;
+      --text-2: #52525b;
+      --text-3: #71717a;
 
-      --taken-bg: #eef2ff;
-      --taken-border: #c7d2fe;
-      --taken-text: #3730a3;
+      --accent: #111113;
+      --accent-hover: #2c2c31;
+      --accent-ink: #ffffff;
+      --accent-soft: #eaeaed;
 
-      --mine-row-bg: rgba(239, 68, 68, 0.045);
-      --mine-row-border: #ef4444;
+      --taken-bg: #f2f2f4;
+      --taken-border: #dfdfe4;
+      --taken-text: #3f3f46;
 
-      --danger: #ef4444;
-      --danger-hover: #dc2626;
-      --danger-glow: 0 0 0 3px rgba(239, 68, 68, 0.18), 0 4px 14px rgba(239, 68, 68, 0.28);
-      --danger-soft: rgba(239, 68, 68, 0.1);
+      --mine-bg: #f3f3f5;
 
-      --success: #16a34a;
-      --success-soft: rgba(22, 163, 74, 0.12);
+      --danger: #d93025;
+      --danger-hover: #b82218;
+      --danger-soft: #fdecec;
 
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.16);
-      --radius: 14px;
-      --radius-sm: 10px;
+      --skel: #e6e6e9;
+
+      --r-card: 14px;
+      --r-btn: 10px;
+      --r-sm: 8px;
     }
 
     [data-theme="dark"] {
-      --bg: #0b0f17;
-      --surface: #131a26;
-      --surface-hover: #1a2333;
-      --surface-subtle: #1c2536;
-      --border: #243044;
-      --border-strong: #33435e;
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
+      --bg: #0c0c0e;
+      --surface: #141417;
+      --surface-2: #1e1e22;
+      --surface-hover: #1b1b1f;
+      --border: #27272c;
+      --border-strong: #3c3c44;
 
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --accent-text: #93c5fd;
+      --text: #f4f4f5;
+      --text-2: #a1a1aa;
+      --text-3: #71717a;
 
-      --taken-bg: rgba(99, 102, 241, 0.16);
-      --taken-border: rgba(129, 140, 248, 0.32);
-      --taken-text: #c7d2fe;
+      --accent: #f4f4f5;
+      --accent-hover: #d4d4d8;
+      --accent-ink: #0c0c0e;
+      --accent-soft: #232328;
 
-      --mine-row-bg: rgba(248, 113, 113, 0.08);
-      --mine-row-border: #f87171;
+      --taken-bg: #1c1c20;
+      --taken-border: #2e2e35;
+      --taken-text: #d4d4d8;
 
-      --danger: #ef4444;
-      --danger-hover: #f87171;
-      --danger-glow: 0 0 0 3px rgba(239, 68, 68, 0.24), 0 4px 16px rgba(239, 68, 68, 0.35);
-      --danger-soft: rgba(239, 68, 68, 0.16);
+      --mine-bg: #1b1b1f;
 
-      --success: #22c55e;
-      --success-soft: rgba(34, 197, 94, 0.16);
+      --danger: #e5484d;
+      --danger-hover: #cc363b;
+      --danger-soft: #2c1618;
 
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-      --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.65);
+      --skel: #222227;
     }
 
     * {
@@ -86,12 +79,11 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
-      transition: background 0.2s ease, color 0.2s ease;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -110,13 +102,12 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--surface);
+      background-color: var(--surface);
       border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
     }
 
     .topbar-inner {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 12px 16px;
       display: flex;
@@ -130,23 +121,25 @@
     }
 
     .profile-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--r-btn);
+      border: 1px solid var(--border);
+      background-color: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-weight: 600;
-      font-size: 14px;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
       max-width: 240px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
 
     .profile-btn:hover {
-      background: var(--surface-hover);
       border-color: var(--border-strong);
+      background-color: var(--surface-hover);
     }
 
     .profile-btn-name {
@@ -159,61 +152,49 @@
       position: absolute;
       top: calc(100% + 8px);
       left: 0;
-      min-width: 240px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-lg);
+      min-width: 235px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-card);
       padding: 6px;
       z-index: 50;
-      animation: fadeDown 0.14s ease;
-    }
-
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .menu-item {
       width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: var(--r-sm);
+      background-color: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
-      border: none;
-      background: transparent;
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-weight: 500;
       text-align: left;
       cursor: pointer;
-      transition: background 0.12s ease;
+      transition: background-color 0.12s ease;
     }
 
     .menu-item:hover {
-      background: var(--surface-subtle);
-    }
-
-    .menu-item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      background-color: var(--surface-2);
     }
 
     .menu-badge {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
+      border-radius: var(--r-sm);
+      background-color: var(--accent-soft);
+      color: var(--text);
     }
 
     .menu-divider {
       height: 1px;
-      background: var(--border);
-      margin: 6px 4px;
+      background-color: var(--border);
+      margin: 5px 4px;
     }
 
     .menu-item.danger {
@@ -221,7 +202,7 @@
     }
 
     .menu-item.danger:hover {
-      background: var(--danger-soft);
+      background-color: var(--danger-soft);
     }
 
     .topbar-actions {
@@ -233,50 +214,80 @@
     .icon-btn {
       width: 38px;
       height: 38px;
+      border-radius: var(--r-btn);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-2);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
       cursor: pointer;
-      color: var(--text-secondary);
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
 
     .icon-btn:hover {
-      background: var(--surface-subtle);
-      color: var(--text);
+      background-color: var(--surface-2);
       border-color: var(--border-strong);
+      color: var(--text);
     }
 
     .icon-btn.spinning svg {
-      animation: spin 0.8s linear infinite;
+      animation: spin 0.75s linear infinite;
     }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
 
-    /* ===== MAIN CONTAINER ===== */
+    /* ===== CONTAINER ===== */
     .container {
-      max-width: 960px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 20px 16px 48px;
     }
 
-    /* ===== AUTH SCREEN ===== */
+    /* ===== SKELETON ===== */
+    @keyframes skelPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .skel {
+      background-color: var(--skel);
+      border-radius: var(--r-sm);
+      animation: skelPulse 1.35s ease-in-out infinite;
+    }
+
+    .skel-wrap {
+      max-width: 400px;
+      margin: 12vh auto 0;
+      padding: 24px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .skel-status {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-3);
+      margin-top: 12px;
+    }
+
+    /* ===== AUTH SCREEN WITH NUMPAD ===== */
     .auth-screen {
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 20px 16px;
       position: relative;
     }
 
-    .auth-theme-toggle {
+    .auth-theme-btn {
       position: fixed;
       top: 16px;
       right: 16px;
@@ -284,36 +295,29 @@
 
     .auth-card {
       width: 100%;
-      max-width: 420px;
-      background: var(--surface);
+      max-width: 390px;
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 24px;
-      box-shadow: var(--shadow-md);
+      border-radius: var(--r-card);
+      padding: 24px 22px 22px;
     }
 
     .auth-title {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
-      margin-bottom: 6px;
-      letter-spacing: -0.01em;
-    }
-
-    .auth-subtitle {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 22px;
+      margin-bottom: 16px;
+      text-align: center;
     }
 
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .form-label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-secondary);
+      color: var(--text-2);
       margin-bottom: 6px;
     }
 
@@ -322,107 +326,148 @@
       width: 100%;
       height: 44px;
       padding: 0 12px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--r-btn);
       border: 1px solid var(--border-strong);
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       font-size: 15px;
+      font-weight: 500;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.14s ease;
     }
 
     .form-select:focus,
     .form-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .pin-wrap {
-      position: relative;
-    }
-
-    .pin-input {
-      letter-spacing: 0.35em;
-      font-weight: 700;
-      font-size: 18px;
-      padding-right: 44px;
-    }
-
-    .pin-eye {
-      position: absolute;
-      right: 6px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pin-eye:hover {
-      color: var(--text);
-      background: var(--surface-subtle);
+      background-color: var(--surface);
     }
 
     .auth-hint {
       font-size: 13px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      margin-bottom: 16px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
       font-weight: 500;
+      color: var(--text-2);
+      background-color: var(--surface-2);
+      border-radius: var(--r-sm);
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      text-align: center;
     }
 
     .auth-error {
       font-size: 13px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      margin-bottom: 16px;
-      background: var(--danger-soft);
-      color: var(--danger);
       font-weight: 500;
+      color: var(--danger);
+      background-color: var(--danger-soft);
+      border-radius: var(--r-sm);
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    /* 4 visible PIN boxes */
+    .pin-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pin-box {
+      height: 54px;
+      border-radius: var(--r-btn);
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .pin-box.active {
+      border-color: var(--accent);
+      background-color: var(--surface);
+    }
+
+    .pin-box.filled {
+      border-color: var(--border-strong);
+      background-color: var(--surface);
+    }
+
+    /* Numpad */
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .num-key {
+      height: 52px;
+      border-radius: var(--r-btn);
+      border: 1px solid var(--border);
+      background-color: var(--surface-2);
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background-color 0.1s ease, border-color 0.1s ease, transform 0.06s ease;
+    }
+
+    .num-key:hover {
+      border-color: var(--border-strong);
+      background-color: var(--surface-hover);
+    }
+
+    .num-key:active {
+      transform: scale(0.97);
+      background-color: var(--border);
+    }
+
+    .num-key.key-fn {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-2);
+      background-color: var(--bg);
     }
 
     .btn-primary {
       width: 100%;
-      height: 44px;
+      height: 46px;
       border: none;
-      border-radius: var(--radius-sm);
-      background: var(--accent);
-      color: #ffffff;
+      border-radius: var(--r-btn);
+      background-color: var(--accent);
+      color: var(--accent-ink);
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.15s ease, opacity 0.15s ease;
+      transition: background-color 0.14s ease, opacity 0.14s ease;
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
+      background-color: var(--accent-hover);
     }
 
     .btn-primary:disabled {
-      opacity: 0.55;
+      opacity: 0.4;
       cursor: not-allowed;
     }
 
-    /* ===== TABS & FILTER BAR ===== */
+    /* ===== CONTROLS BAR ===== */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 18px;
     }
 
@@ -434,14 +479,14 @@
 
     .tab-btn {
       padding: 9px 16px;
-      border-radius: 999px;
+      border-radius: var(--r-btn);
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
+      background-color: var(--surface);
+      color: var(--text-2);
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
 
     .tab-btn:hover {
@@ -450,31 +495,24 @@
     }
 
     .tab-btn.active {
-      background: var(--accent);
+      background-color: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.25);
-    }
-
-    .filter-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      color: var(--accent-ink);
     }
 
     .filter-toggle {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
+      padding: 9px 14px;
+      border-radius: var(--r-btn);
       border: 1px solid var(--border);
-      background: var(--surface);
+      background-color: var(--surface);
+      color: var(--text-2);
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-secondary);
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
 
     .filter-toggle:hover {
@@ -483,21 +521,20 @@
     }
 
     .filter-toggle.active {
-      background: var(--success-soft);
-      border-color: var(--success);
-      color: var(--success);
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
     }
 
     .filter-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--border-strong);
-      transition: background 0.15s ease;
+      background-color: var(--border-strong);
     }
 
     .filter-toggle.active .filter-dot {
-      background: var(--success);
+      background-color: var(--accent-ink);
     }
 
     /* ===== PRACTICE CARDS ===== */
@@ -508,10 +545,9 @@
     }
 
     .practice-card {
-      background: var(--surface);
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
+      border-radius: var(--r-card);
       overflow: hidden;
     }
 
@@ -523,11 +559,11 @@
       gap: 12px;
       cursor: pointer;
       user-select: none;
-      transition: background 0.15s ease;
+      transition: background-color 0.14s ease;
     }
 
     .practice-header:hover {
-      background: var(--surface-hover);
+      background-color: var(--surface-hover);
     }
 
     .practice-header-left {
@@ -541,8 +577,8 @@
     .chevron {
       flex-shrink: 0;
       margin-top: 3px;
-      color: var(--text-muted);
-      transition: transform 0.2s ease;
+      color: var(--text-3);
+      transition: transform 0.18s ease;
     }
 
     .practice-card.collapsed .chevron {
@@ -556,6 +592,13 @@
       line-height: 1.4;
     }
 
+    .practice-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-3);
+      margin-bottom: 2px;
+    }
+
     .practice-header-right {
       display: flex;
       align-items: center;
@@ -567,52 +610,51 @@
       font-size: 12px;
       font-weight: 600;
       padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      color: var(--text-muted);
+      border-radius: var(--r-sm);
+      background-color: var(--surface-2);
+      color: var(--text-3);
       white-space: nowrap;
     }
 
     .practice-count.has-free {
-      background: var(--success-soft);
-      color: var(--success);
+      background-color: var(--accent-soft);
+      color: var(--text);
     }
 
-    .btn-hide-practice {
+    .btn-hide {
       padding: 5px 11px;
-      border-radius: 8px;
+      border-radius: var(--r-sm);
       border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-secondary);
+      background-color: var(--surface);
+      color: var(--text-2);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
       white-space: nowrap;
     }
 
-    .btn-hide-practice:hover {
+    .btn-hide:hover {
       border-color: var(--danger);
+      background-color: var(--danger-soft);
       color: var(--danger);
-      background: var(--danger-soft);
     }
 
-    .btn-show-practice {
+    .btn-show {
       padding: 5px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent-text);
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
       white-space: nowrap;
     }
 
-    .btn-show-practice:hover {
-      background: var(--accent);
-      color: #ffffff;
+    .btn-show:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
     }
 
     .practice-body {
@@ -623,7 +665,7 @@
       display: none;
     }
 
-    /* ===== TOPIC ROW ===== */
+    /* ===== TOPIC ROWS ===== */
     .topic-row {
       display: flex;
       align-items: center;
@@ -631,7 +673,6 @@
       gap: 14px;
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
-      transition: background 0.15s ease;
     }
 
     .topic-row:last-child {
@@ -639,8 +680,7 @@
     }
 
     .topic-row.is-mine {
-      background: var(--mine-row-bg);
-      box-shadow: inset 3px 0 0 var(--mine-row-border);
+      background-color: var(--mine-bg);
     }
 
     .topic-left {
@@ -654,7 +694,7 @@
     .topic-num {
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--text-3);
       min-width: 22px;
       flex-shrink: 0;
     }
@@ -675,59 +715,58 @@
 
     .btn-select {
       padding: 7px 15px;
-      border-radius: 9px;
-      border: 1px solid var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent-text);
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
       min-width: 92px;
       text-align: center;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
 
     .btn-select:hover:not(:disabled) {
-      background: var(--accent);
-      color: #ffffff;
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
     }
 
     .btn-select:disabled {
-      opacity: 0.6;
+      opacity: 0.5;
       cursor: wait;
     }
 
     .btn-cancel {
       padding: 7px 15px;
-      border-radius: 9px;
+      border-radius: var(--r-sm);
       border: 1px solid var(--danger);
-      background: var(--danger);
+      background-color: var(--danger);
       color: #ffffff;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: var(--danger-glow);
-      transition: all 0.15s ease;
-      min-width: 96px;
+      min-width: 94px;
       text-align: center;
+      transition: background-color 0.14s ease;
     }
 
     .btn-cancel:hover:not(:disabled) {
-      background: var(--danger-hover);
-      transform: translateY(-1px);
+      background-color: var(--danger-hover);
     }
 
     .btn-cancel:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: wait;
     }
 
-    .taken-pill {
+    .owner-pill {
       display: inline-flex;
       align-items: center;
-      padding: 6px 12px;
-      border-radius: 9px;
-      background: var(--taken-bg);
+      padding: 6px 11px;
+      border-radius: var(--r-sm);
+      background-color: var(--taken-bg);
       border: 1px solid var(--taken-border);
       color: var(--taken-text);
       font-size: 13px;
@@ -735,103 +774,57 @@
       white-space: nowrap;
     }
 
-    /* ===== EMPTY / LOADING / SETUP STATES ===== */
+    .owner-pill.is-mine {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .muted-label {
+      font-size: 13px;
+      color: var(--text-3);
+    }
+
     .empty-state {
       text-align: center;
-      padding: 44px 20px;
-      background: var(--surface);
+      padding: 36px 20px;
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    .loader-screen {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    .spinner {
-      width: 30px;
-      height: 30px;
-      border: 3px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-    }
-
-    .setup-box {
-      max-width: 520px;
-      margin: 60px auto;
-      padding: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-md);
-    }
-
-    .setup-box h2 {
-      font-size: 18px;
-      margin-bottom: 10px;
-    }
-
-    .setup-box p {
+      border-radius: var(--r-card);
+      color: var(--text-3);
       font-size: 14px;
-      color: var(--text-secondary);
-      margin-bottom: 10px;
-    }
-
-    .setup-box code {
-      background: var(--surface-subtle);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 13px;
     }
 
     /* ===== MODALS ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.55);
-      backdrop-filter: blur(3px);
+      background-color: rgba(12, 12, 14, 0.58);
       z-index: 100;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      animation: fadeIn 0.14s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
     }
 
     .modal-card {
       width: 100%;
-      max-width: 680px;
-      max-height: 86vh;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      box-shadow: var(--shadow-lg);
+      max-width: 660px;
+      max-height: 85vh;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-card);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
     .modal-card.modal-sm {
-      max-width: 420px;
+      max-width: 400px;
     }
 
     .modal-header {
-      padding: 16px 20px;
+      padding: 15px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -847,30 +840,28 @@
     .modal-close {
       width: 34px;
       height: 34px;
-      border-radius: 9px;
+      border-radius: var(--r-sm);
       border: none;
-      background: transparent;
-      color: var(--text-muted);
+      background-color: transparent;
+      color: var(--text-3);
+      font-size: 22px;
+      line-height: 1;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
     }
 
     .modal-close:hover {
-      background: var(--surface-subtle);
+      background-color: var(--surface-2);
       color: var(--text);
     }
 
     .modal-body {
-      padding: 18px 20px;
+      padding: 16px 18px;
       overflow-y: auto;
       flex: 1;
     }
 
     .modal-footer {
-      padding: 14px 20px;
+      padding: 12px 18px;
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: flex-end;
@@ -879,9 +870,9 @@
 
     .btn-secondary {
       padding: 9px 16px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--r-btn);
       border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background-color: var(--surface);
       color: var(--text);
       font-size: 14px;
       font-weight: 600;
@@ -889,14 +880,14 @@
     }
 
     .btn-secondary:hover {
-      background: var(--surface-subtle);
+      background-color: var(--surface-2);
     }
 
     .btn-danger-solid {
       padding: 9px 16px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--r-btn);
       border: none;
-      background: var(--danger);
+      background-color: var(--danger);
       color: #ffffff;
       font-size: 14px;
       font-weight: 600;
@@ -904,7 +895,7 @@
     }
 
     .btn-danger-solid:hover:not(:disabled) {
-      background: var(--danger-hover);
+      background-color: var(--danger-hover);
     }
 
     .my-report-item {
@@ -914,9 +905,9 @@
       gap: 12px;
       padding: 12px 14px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--r-btn);
+      background-color: var(--bg);
       margin-bottom: 10px;
-      background: var(--bg);
     }
 
     .my-report-item:last-child {
@@ -925,25 +916,14 @@
 
     .my-report-meta {
       font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+      color: var(--text-3);
+      margin-bottom: 3px;
     }
 
     .my-report-title {
       font-size: 14px;
       font-weight: 600;
       color: var(--text);
-    }
-
-    .archive-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      margin-left: 6px;
     }
 
     .modal-tabs {
@@ -955,45 +935,46 @@
 
     .modal-tab-btn {
       padding: 6px 12px;
-      border-radius: 999px;
+      border-radius: var(--r-sm);
       border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text-secondary);
+      background-color: var(--bg);
+      color: var(--text-2);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
     .modal-tab-btn.active {
-      background: var(--accent);
+      background-color: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
+      color: var(--accent-ink);
+    }
+
+    .pin-plain-input {
+      letter-spacing: 0.35em;
+      font-size: 19px;
+      font-weight: 700;
+      text-align: center;
     }
 
     /* ===== TOAST ===== */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 11px 18px;
-      border-radius: 12px;
+      transform: translateX(-50%) translateY(14px);
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      padding: 10px 16px;
+      border-radius: var(--r-btn);
       font-size: 14px;
       font-weight: 500;
-      box-shadow: var(--shadow-lg);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.18s ease, transform 0.18s ease;
       z-index: 200;
       max-width: calc(100vw - 32px);
       text-align: center;
-    }
-
-    [data-theme="dark"] .toast {
-      background: #f1f5f9;
-      color: #0f172a;
     }
 
     .toast.show {
@@ -1002,7 +983,7 @@
     }
 
     .toast.error {
-      background: var(--danger);
+      background-color: var(--danger);
       color: #ffffff;
     }
 
@@ -1048,136 +1029,104 @@
 </head>
 <body>
 
-  <!-- ЭКРАН ЗАГРУЗКИ -->
-  <div id="loaderScreen" class="loader-screen">
-    <div class="spinner"></div>
-    <div id="loaderText">Загрузка списка докладов…</div>
-  </div>
-
-  <!-- ПОДСКАЗКА ПО НАСТРОЙКЕ API_URL -->
-  <div id="setupScreen" class="hidden">
-    <div class="setup-box">
-      <h2>Нужно указать ссылку на Google Apps Script</h2>
-      <p>Откройте файл <code>index.html</code>, найдите в самом начале блока <code>&lt;script&gt;</code> строчку <code>API_URL</code> и вставьте туда ссылку на развёрнутое веб-приложение из Google Apps Script.</p>
-      <p>После сохранения обновите эту страницу.</p>
+  <!-- СКЕЛЕТОН ЗАГРУЗКИ -->
+  <div id="skeletonScreen">
+    <div class="skel-wrap">
+      <div class="skel" style="height:24px;width:44%;margin:0 auto 6px;"></div>
+      <div class="skel" style="height:44px;width:100%;"></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+        <div class="skel" style="height:52px;"></div>
+        <div class="skel" style="height:52px;"></div>
+        <div class="skel" style="height:52px;"></div>
+        <div class="skel" style="height:52px;"></div>
+      </div>
+      <div class="skel" style="height:170px;width:100%;"></div>
+      <div class="skel" style="height:46px;width:100%;"></div>
     </div>
+    <div id="loaderText" class="skel-status">Загрузка...</div>
   </div>
 
-  <!-- ЭКРАН ВХОДА / РЕГИСТРАЦИИ -->
+  <!-- ЭКРАН АВТОРИЗАЦИИ -->
   <div id="authScreen" class="auth-screen hidden">
-    <button class="icon-btn auth-theme-toggle" id="authThemeBtn" title="Сменить тему" aria-label="Сменить тему"></button>
+    <button type="button" class="icon-btn auth-theme-btn" id="authThemeBtn" title="Сменить тему" aria-label="Сменить тему"></button>
+
     <div class="auth-card">
-      <div class="auth-title">Выбор докладов</div>
-      <div class="auth-subtitle">Выберите свою фамилию из списка группы</div>
+      <div class="auth-title">Вход</div>
 
       <form id="authForm">
         <div class="form-group">
-          <label class="form-label" for="studentSelect">Студент</label>
           <select id="studentSelect" class="form-select" required>
-            <option value="">— Выберите из списка —</option>
+            <option value="">Выберите себя из списка</option>
           </select>
         </div>
 
         <div id="authHint" class="auth-hint hidden"></div>
 
-        <div class="form-group">
-          <label class="form-label" for="pinInput">PIN-код (4 цифры)</label>
-          <div class="pin-wrap">
-            <input
-              id="pinInput"
-              class="form-input pin-input"
-              type="password"
-              inputmode="numeric"
-              pattern="\d{4}"
-              maxlength="4"
-              autocomplete="off"
-              placeholder="••••"
-              required
-            />
-            <button type="button" class="pin-eye" id="togglePinVis" title="Показать или скрыть PIN" aria-label="Показать PIN"></button>
-          </div>
+        <div class="pin-boxes" id="pinBoxes" aria-label="PIN-код">
+          <div class="pin-box" data-idx="0"></div>
+          <div class="pin-box" data-idx="1"></div>
+          <div class="pin-box" data-idx="2"></div>
+          <div class="pin-box" data-idx="3"></div>
+        </div>
+
+        <div class="numpad" id="numpad">
+          <button type="button" class="num-key" data-digit="1">1</button>
+          <button type="button" class="num-key" data-digit="2">2</button>
+          <button type="button" class="num-key" data-digit="3">3</button>
+          <button type="button" class="num-key" data-digit="4">4</button>
+          <button type="button" class="num-key" data-digit="5">5</button>
+          <button type="button" class="num-key" data-digit="6">6</button>
+          <button type="button" class="num-key" data-digit="7">7</button>
+          <button type="button" class="num-key" data-digit="8">8</button>
+          <button type="button" class="num-key" data-digit="9">9</button>
+          <button type="button" class="num-key key-fn" data-action="clear">Сброс</button>
+          <button type="button" class="num-key" data-digit="0">0</button>
+          <button type="button" class="num-key key-fn" data-action="back" aria-label="Стереть">⌫</button>
         </div>
 
         <div id="authError" class="auth-error hidden"></div>
 
-        <button type="submit" class="btn-primary" id="authSubmitBtn">Войти</button>
+        <button type="submit" class="btn-primary" id="authSubmitBtn" disabled>Войти</button>
       </form>
     </div>
   </div>
 
-  <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+  <!-- ОСНОВНОЙ ЭКРАН ПОСЛЕ ВХОДА -->
   <div id="appScreen" class="hidden">
     <header class="topbar">
       <div class="topbar-inner">
         <div class="profile-wrap" id="profileWrap">
           <button type="button" class="profile-btn" id="profileBtn" aria-expanded="false">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
             <span class="profile-btn-name" id="profileBtnName"></span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6l4 4 4-4"></path>
             </svg>
           </button>
 
           <div class="profile-menu hidden" id="profileMenu">
             <button type="button" class="menu-item" id="menuMyReports">
-              <span class="menu-item-left">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                </svg>
-                Мои доклады
-              </span>
+              <span>Мои доклады</span>
               <span class="menu-badge" id="myReportsCount">0</span>
             </button>
-
             <button type="button" class="menu-item" id="menuArchive">
-              <span class="menu-item-left">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="21 8 21 21 3 21 3 8"></polyline>
-                  <rect x="1" y="3" width="22" height="5"></rect>
-                  <line x1="10" y1="12" x2="14" y2="12"></line>
-                </svg>
-                Прошедшие темы
-              </span>
+              <span>Прошедшие темы</span>
               <span class="menu-badge" id="archiveCount">0</span>
             </button>
-
             <button type="button" class="menu-item" id="menuChangePin">
-              <span class="menu-item-left">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-                Сменить пароль
-              </span>
+              <span>Сменить пароль</span>
             </button>
-
             <div class="menu-divider"></div>
-
             <button type="button" class="menu-item danger" id="menuLogout">
-              <span class="menu-item-left">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                  <polyline points="16 17 21 12 16 7"></polyline>
-                  <line x1="21" y1="12" x2="9" y2="12"></line>
-                </svg>
-                Выйти
-              </span>
+              <span>Выйти</span>
             </button>
           </div>
         </div>
 
         <div class="topbar-actions">
-          <button type="button" class="icon-btn" id="refreshBtn" title="Обновить список" aria-label="Обновить">
+          <button type="button" class="icon-btn" id="refreshBtn" title="Обновить" aria-label="Обновить">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 4 23 10 17 10"></polyline>
-              <polyline points="1 20 1 14 7 14"></polyline>
-              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <path d="M21 3v6h-6"></path>
             </svg>
           </button>
           <button type="button" class="icon-btn" id="themeBtn" title="Сменить тему" aria-label="Сменить тему"></button>
@@ -1188,19 +1137,17 @@
     <main class="container">
       <div class="controls-bar">
         <div class="subject-tabs" id="subjectTabs"></div>
-        <div class="filter-right">
-          <button type="button" class="filter-toggle" id="freeOnlyBtn">
-            <span class="filter-dot"></span>
-            Только свободные
-          </button>
-        </div>
+        <button type="button" class="filter-toggle" id="freeOnlyBtn">
+          <span class="filter-dot"></span>
+          Только свободные
+        </button>
       </div>
 
       <div id="practicesContainer" class="practices-list"></div>
     </main>
   </div>
 
-  <!-- МОДАЛКА: МОИ ДОКЛАДЫ -->
+  <!-- МОДАЛКА: МОИ ДОКЛАДЫ (ТОЛЬКО АКТУАЛЬНЫЕ) -->
   <div id="myReportsModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-header">
@@ -1229,18 +1176,18 @@
   <div id="changePinModal" class="modal-backdrop hidden">
     <div class="modal-card modal-sm">
       <div class="modal-header">
-        <div class="modal-title">Сменить PIN-код</div>
+        <div class="modal-title">Сменить пароль</div>
         <button type="button" class="modal-close" data-close="changePinModal">&times;</button>
       </div>
       <form id="changePinForm">
         <div class="modal-body">
           <div class="form-group">
-            <label class="form-label" for="oldPinInput">Текущий PIN-код (4 цифры)</label>
-            <input id="oldPinInput" class="form-input pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required />
+            <label class="form-label" for="oldPinInput">Текущий PIN (4 цифры)</label>
+            <input id="oldPinInput" class="form-input pin-plain-input" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" required />
           </div>
           <div class="form-group">
-            <label class="form-label" for="newPinInput">Новый PIN-код (4 цифры)</label>
-            <input id="newPinInput" class="form-input pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required />
+            <label class="form-label" for="newPinInput">Новый PIN (4 цифры)</label>
+            <input id="newPinInput" class="form-input pin-plain-input" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" required />
           </div>
           <div id="changePinError" class="auth-error hidden"></div>
         </div>
@@ -1260,7 +1207,7 @@
         <button type="button" class="modal-close" data-close="confirmHideModal">&times;</button>
       </div>
       <div class="modal-body">
-        <p id="confirmHideText" style="font-size:14px;color:var(--text-secondary);"></p>
+        <p id="confirmHideText" style="font-size:14px;color:var(--text-2);"></p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-secondary" data-close="confirmHideModal">Отмена</button>
@@ -1269,13 +1216,9 @@
     </div>
   </div>
 
-  <!-- УВЕДОМЛЕНИЕ -->
   <div id="toast" class="toast"></div>
 
   <script>
-    // =========================================================================
-    // ВСТАВЬТЕ СЮДА ССЫЛКУ НА ВАШЕ ВЕБ-ПРИЛОЖЕНИЕ GOOGLE APPS SCRIPT:
-    // =========================================================================
     const API_URL = 'https://script.google.com/macros/s/AKfycbzqP8iAyMVhSMIHZWjQna4sFl2hTT1_sE__FU348gDSStUAgF4OvWdPK9lR1YsRYvhTAw/exec';
 
     const STORAGE_AUTH_KEY = 'doklady_auth_v1';
@@ -1288,24 +1231,21 @@
       topics: []
     };
 
-    let currentUser = null; // { name, isAdmin, token }
+    let currentUser = null;
+    let enteredPin = '';
     let activeSubject = '';
     let freeOnly = false;
     let collapsedPractices = new Set();
-    let collapsedArchive = new Set();
+    let openArchivePractices = new Set();
     let activeArchiveSubject = 'ALL';
     let pendingHidePracticeId = null;
     let lastSyncAt = 0;
     let toastTimer = null;
 
-    // ===== SVG ICONS =====
-    const ICON_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
-    const ICON_MOON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
-    const ICON_EYE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
-    const ICON_EYE_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
-    const ICON_CHEVRON = '<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+    const ICON_SUN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>';
+    const ICON_MOON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"></path></svg>';
+    const ICON_CHEVRON = '<svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"></path></svg>';
 
-    // ===== HELPERS =====
     function $(id) {
       return document.getElementById(id);
     }
@@ -1325,7 +1265,7 @@
       el.classList.toggle('error', isError);
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
     }
 
     function filterDigitsInput(inputEl) {
@@ -1334,12 +1274,11 @@
       });
     }
 
-    // ===== THEME =====
+    // ===== ТЕМА =====
     function initTheme() {
       const saved = localStorage.getItem(STORAGE_THEME_KEY);
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const theme = saved || (prefersDark ? 'dark' : 'light');
-      applyTheme(theme);
+      applyTheme(saved || (prefersDark ? 'dark' : 'light'));
     }
 
     function applyTheme(theme) {
@@ -1355,7 +1294,7 @@
       applyTheme(current === 'dark' ? 'light' : 'dark');
     }
 
-    // ===== STORAGE =====
+    // ===== ХРАНИЛИЩЕ =====
     function loadSavedAuth() {
       try {
         const raw = localStorage.getItem(STORAGE_AUTH_KEY);
@@ -1404,9 +1343,9 @@
       return res.json();
     }
 
-    // ===== SCREEN MANAGEMENT =====
+    // ===== ЭКРАНЫ И МОДАЛКИ =====
     function showScreen(screenId) {
-      ['loaderScreen', 'setupScreen', 'authScreen', 'appScreen'].forEach(id => {
+      ['skeletonScreen', 'authScreen', 'appScreen'].forEach(id => {
         $(id).classList.toggle('hidden', id !== screenId);
       });
     }
@@ -1425,11 +1364,18 @@
       $('profileBtn').setAttribute('aria-expanded', 'false');
     }
 
-    // ===== AUTH UI =====
+    // ===== ДАННЫЕ =====
+    function getMyActiveTopics() {
+      if (!currentUser) return [];
+      const activeIds = new Set(appState.practices.filter(p => !p.hidden).map(p => p.id));
+      return appState.topics.filter(t => t.takenBy === currentUser.name && activeIds.has(t.practiceId));
+    }
+
+    // ===== АВТОРИЗАЦИЯ И ЦИФРОВАЯ КЛАВИАТУРА =====
     function populateStudentsDropdown() {
       const select = $('studentSelect');
       const prev = select.value;
-      select.innerHTML = '<option value="">— Выберите из списка —</option>';
+      select.innerHTML = '<option value="">Выберите себя из списка</option>';
       appState.students.forEach(s => {
         const opt = document.createElement('option');
         opt.value = s.name;
@@ -1437,10 +1383,26 @@
         select.appendChild(opt);
       });
       if (prev) select.value = prev;
-      updateAuthHint();
+      updateAuthUI();
     }
 
-    function updateAuthHint() {
+    function renderPinBoxes() {
+      const boxes = $('pinBoxes').querySelectorAll('.pin-box');
+      boxes.forEach((box, idx) => {
+        const digit = enteredPin[idx] || '';
+        box.textContent = digit;
+        box.classList.toggle('filled', digit !== '');
+        box.classList.toggle('active', idx === enteredPin.length && enteredPin.length < 4);
+      });
+      updateSubmitEnabled();
+    }
+
+    function updateSubmitEnabled() {
+      const name = $('studentSelect').value;
+      $('authSubmitBtn').disabled = !(name && enteredPin.length === 4);
+    }
+
+    function updateAuthUI() {
       const name = $('studentSelect').value;
       const hint = $('authHint');
       const btn = $('authSubmitBtn');
@@ -1449,46 +1411,56 @@
       if (!name) {
         hint.classList.add('hidden');
         btn.textContent = 'Войти';
-        return;
-      }
-
-      const student = appState.students.find(s => s.name === name);
-      if (student && !student.isRegistered) {
-        hint.textContent = 'Первый вход — придумайте 4-значный PIN-код из цифр.';
-        hint.classList.remove('hidden');
-        btn.textContent = 'Зарегистрироваться и войти';
       } else {
-        hint.textContent = 'Введите ваш 4-значный PIN-код для входа.';
-        hint.classList.remove('hidden');
-        btn.textContent = 'Войти';
+        const student = appState.students.find(s => s.name === name);
+        if (student && !student.isRegistered) {
+          hint.textContent = 'Первый вход: придумайте PIN из 4 цифр';
+          hint.classList.remove('hidden');
+          btn.textContent = 'Создать PIN и войти';
+        } else {
+          hint.textContent = 'Введите ваш PIN';
+          hint.classList.remove('hidden');
+          btn.textContent = 'Войти';
+        }
       }
+      renderPinBoxes();
+    }
+
+    function appendPinDigit(d) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += d;
+      $('authError').classList.add('hidden');
+      renderPinBoxes();
+    }
+
+    function removePinDigit() {
+      if (!enteredPin.length) return;
+      enteredPin = enteredPin.slice(0, -1);
+      $('authError').classList.add('hidden');
+      renderPinBoxes();
+    }
+
+    function clearPinDigits() {
+      enteredPin = '';
+      $('authError').classList.add('hidden');
+      renderPinBoxes();
     }
 
     async function handleAuthSubmit(e) {
-      e.preventDefault();
+      if (e) e.preventDefault();
       const name = $('studentSelect').value;
-      const pin = $('pinInput').value.trim();
+      const pin = enteredPin;
       const errBox = $('authError');
       const btn = $('authSubmitBtn');
 
       errBox.classList.add('hidden');
 
-      if (!name) {
-        errBox.textContent = 'Выберите своё имя из списка.';
-        errBox.classList.remove('hidden');
-        return;
-      }
-      if (!/^\d{4}$/.test(pin)) {
-        errBox.textContent = 'PIN-код должен состоять ровно из 4 цифр.';
-        errBox.classList.remove('hidden');
-        return;
-      }
+      if (!name || !/^\d{4}$/.test(pin)) return;
 
       const student = appState.students.find(s => s.name === name);
       const isRegister = student && !student.isRegistered;
-      const prevBtnText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = isRegister ? 'Регистрация…' : 'Вход…';
+      btn.textContent = isRegister ? 'Регистрация...' : 'Вход...';
 
       try {
         const data = await apiPost({
@@ -1504,26 +1476,27 @@
         }
 
         if (!data.ok) {
-          errBox.textContent = data.error || 'Не удалось войти.';
+          errBox.textContent = data.error || 'Неверный PIN';
           errBox.classList.remove('hidden');
+          enteredPin = '';
+          renderPinBoxes();
           return;
         }
 
         currentUser = data.user;
         saveAuth(currentUser);
-        $('pinInput').value = '';
+        enteredPin = '';
+        renderPinBoxes();
         enterApp();
       } catch (err) {
-        errBox.textContent = 'Не удалось связаться с сервером. Проверьте интернет и попробуйте снова.';
+        errBox.textContent = 'Ошибка соединения. Попробуйте снова.';
         errBox.classList.remove('hidden');
       } finally {
-        btn.disabled = false;
-        btn.textContent = prevBtnText;
-        updateAuthHint();
+        updateAuthUI();
       }
     }
 
-    // ===== MAIN APP RENDER =====
+    // ===== ОСНОВНОЙ ЭКРАН =====
     function enterApp() {
       if (!activeSubject || !appState.subjects.includes(activeSubject)) {
         activeSubject = appState.subjects[0] || '';
@@ -1546,9 +1519,9 @@
     }
 
     function renderCounters() {
-      const myCount = appState.topics.filter(t => t.takenBy === currentUser.name).length;
+      const myActiveCount = getMyActiveTopics().length;
       const hiddenCount = appState.practices.filter(p => p.hidden).length;
-      $('myReportsCount').textContent = myCount;
+      $('myReportsCount').textContent = myActiveCount;
       $('archiveCount').textContent = hiddenCount;
     }
 
@@ -1576,7 +1549,7 @@
       const activePractices = appState.practices.filter(p => p.subject === activeSubject && !p.hidden);
 
       if (activePractices.length === 0) {
-        container.innerHTML = '<div class="empty-state">По этому предмету сейчас нет открытых практик. Прошедшие можно посмотреть в меню профиля.</div>';
+        container.innerHTML = '<div class="empty-state">Открытых практик по этому предмету нет</div>';
         return;
       }
 
@@ -1590,9 +1563,7 @@
         const freeCount = allTopics.filter(t => !t.takenBy).length;
         const visibleTopics = freeOnly ? allTopics.filter(t => !t.takenBy) : allTopics;
 
-        if (freeOnly && visibleTopics.length === 0) {
-          return;
-        }
+        if (freeOnly && visibleTopics.length === 0) return;
 
         renderedCards++;
         const isCollapsed = collapsedPractices.has(practice.id);
@@ -1600,7 +1571,7 @@
         card.className = 'practice-card' + (isCollapsed ? ' collapsed' : '');
 
         const adminHideHtml = currentUser.isAdmin
-          ? `<button type="button" class="btn-hide-practice" data-hide-id="${escapeHtml(practice.id)}">Скрыть</button>`
+          ? `<button type="button" class="btn-hide" data-hide-id="${escapeHtml(practice.id)}">Скрыть</button>`
           : '';
 
         const countLabel = freeCount > 0
@@ -1627,7 +1598,7 @@
       });
 
       if (renderedCards === 0 && freeOnly) {
-        container.innerHTML = '<div class="empty-state">По этому предмету все доступные доклады уже разобраны.</div>';
+        container.innerHTML = '<div class="empty-state">Все доклады по этому предмету разобраны</div>';
       }
 
       attachPracticeListeners(container);
@@ -1640,25 +1611,25 @@
       let rightHtml = '';
       if (isArchive) {
         if (isTaken) {
-          rightHtml = `<span class="taken-pill">${escapeHtml(topic.takenBy)}</span>`;
+          rightHtml = `<span class="owner-pill ${isMine ? 'is-mine' : ''}">${escapeHtml(topic.takenBy)}</span>`;
         } else {
-          rightHtml = `<span style="font-size:13px;color:var(--text-muted);">Не выбрано</span>`;
+          rightHtml = '<span class="muted-label">Не выбрано</span>';
         }
       } else {
         if (!isTaken) {
           rightHtml = `<button type="button" class="btn-select" data-select-id="${escapeHtml(topic.id)}">Выбрать</button>`;
         } else if (isMine) {
           rightHtml = `
-            <span class="taken-pill">${escapeHtml(topic.takenBy)}</span>
+            <span class="owner-pill is-mine">${escapeHtml(topic.takenBy)}</span>
             <button type="button" class="btn-cancel" data-cancel-id="${escapeHtml(topic.id)}">Отменить</button>
           `;
         } else {
-          rightHtml = `<span class="taken-pill">${escapeHtml(topic.takenBy)}</span>`;
+          rightHtml = `<span class="owner-pill">${escapeHtml(topic.takenBy)}</span>`;
         }
       }
 
       return `
-        <div class="topic-row ${isMine && !isArchive ? 'is-mine' : ''}">
+        <div class="topic-row ${isMine ? 'is-mine' : ''}">
           <div class="topic-left">
             <span class="topic-num">${topic.number}.</span>
             <span class="topic-title">${escapeHtml(topic.title)}</span>
@@ -1697,20 +1668,21 @@
           const practice = appState.practices.find(p => p.id === pid);
           pendingHidePracticeId = pid;
           $('confirmHideText').textContent = practice
-            ? `«${practice.title}» исчезнет с главного экрана у всей группы и переместится в раздел «Прошедшие темы».`
-            : 'Практика исчезнет с главного экрана у всей группы.';
+            ? `«${practice.title}» перенесётся в «Прошедшие темы» у всей группы.`
+            : 'Практика перенесётся в «Прошедшие темы».';
           openModal('confirmHideModal');
         });
       });
     }
 
-    // ===== ACTIONS =====
+    // ===== ДЕЙСТВИЯ =====
     function handleAuthExpired(data) {
       if (data && data.authExpired) {
         clearAuth();
+        enteredPin = '';
         populateStudentsDropdown();
         showScreen('authScreen');
-        showToast('Сессия истекла, войдите снова.', true);
+        showToast('Сессия истекла, войдите снова', true);
         return true;
       }
       return false;
@@ -1719,7 +1691,7 @@
     async function handleSelectTopic(topicId, btnEl) {
       const orig = btnEl.textContent;
       btnEl.disabled = true;
-      btnEl.textContent = '…';
+      btnEl.textContent = '...';
 
       try {
         const data = await apiPost({
@@ -1737,21 +1709,21 @@
         renderAll();
 
         if (!data.ok) {
-          showToast(data.error || 'Не удалось выбрать тему.', true);
+          showToast(data.error || 'Не удалось выбрать тему', true);
           return;
         }
         showToast('Доклад выбран');
       } catch (err) {
         btnEl.disabled = false;
         btnEl.textContent = orig;
-        showToast('Ошибка связи с сервером.', true);
+        showToast('Ошибка соединения', true);
       }
     }
 
     async function handleCancelTopic(topicId, btnEl) {
       const orig = btnEl.textContent;
       btnEl.disabled = true;
-      btnEl.textContent = '…';
+      btnEl.textContent = '...';
 
       try {
         const data = await apiPost({
@@ -1769,21 +1741,21 @@
         renderAll();
 
         if (!data.ok) {
-          showToast(data.error || 'Не удалось отменить выбор.', true);
+          showToast(data.error || 'Не удалось отменить', true);
           return;
         }
         showToast('Выбор отменён');
       } catch (err) {
         btnEl.disabled = false;
         btnEl.textContent = orig;
-        showToast('Ошибка связи с сервером.', true);
+        showToast('Ошибка соединения', true);
       }
     }
 
     async function handleTogglePracticeHidden(practiceId, hidden, btnEl) {
       if (btnEl) {
         btnEl.disabled = true;
-        btnEl.textContent = '…';
+        btnEl.textContent = '...';
       }
 
       try {
@@ -1804,12 +1776,12 @@
         renderAll();
 
         if (!data.ok) {
-          showToast(data.error || 'Не удалось обновить практику.', true);
+          showToast(data.error || 'Не удалось обновить практику', true);
           return;
         }
-        showToast(hidden ? 'Практика скрыта' : 'Практика возвращена в список');
+        showToast(hidden ? 'Практика скрыта' : 'Практика возвращена');
       } catch (err) {
-        showToast('Ошибка связи с сервером.', true);
+        showToast('Ошибка соединения', true);
       } finally {
         if (btnEl) {
           btnEl.disabled = false;
@@ -1818,32 +1790,27 @@
       }
     }
 
-    // ===== MODALS RENDERING =====
+    // ===== МОДАЛКА: МОИ ДОКЛАДЫ (ТОЛЬКО АКТУАЛЬНЫЕ) =====
     function renderMyReportsModal() {
       const body = $('myReportsBody');
       const practiceMap = new Map(appState.practices.map(p => [p.id, p]));
-      const mine = appState.topics.filter(t => t.takenBy === currentUser.name);
+      const mineActive = getMyActiveTopics();
 
-      if (mine.length === 0) {
-        body.innerHTML = '<div class="empty-state" style="border:none;">Вы пока не выбрали ни одного доклада.</div>';
+      if (mineActive.length === 0) {
+        body.innerHTML = '<div class="empty-state" style="border:none;">Нет выбранных актуальных докладов</div>';
         return;
       }
 
-      body.innerHTML = mine.map(t => {
+      body.innerHTML = mineActive.map(t => {
         const p = practiceMap.get(t.practiceId);
         const meta = p ? `${escapeHtml(p.subject)} · ${escapeHtml(p.title)}` : '';
-        const archiveBadge = (p && p.hidden) ? '<span class="archive-tag">Прошедшая</span>' : '';
-        const cancelBtn = (p && p.hidden)
-          ? ''
-          : `<button type="button" class="btn-cancel" data-modal-cancel="${escapeHtml(t.id)}">Отменить</button>`;
-
         return `
           <div class="my-report-item">
             <div>
-              <div class="my-report-meta">${meta}${archiveBadge}</div>
+              <div class="my-report-meta">${meta}</div>
               <div class="my-report-title">${t.number}. ${escapeHtml(t.title)}</div>
             </div>
-            ${cancelBtn}
+            <button type="button" class="btn-cancel" data-modal-cancel="${escapeHtml(t.id)}">Отменить</button>
           </div>
         `;
       }).join('');
@@ -1853,6 +1820,7 @@
       });
     }
 
+    // ===== МОДАЛКА: ПРОШЕДШИЕ ТЕМЫ =====
     function renderArchiveModal() {
       const tabsWrap = $('archiveTabs');
       const body = $('archiveBody');
@@ -1868,7 +1836,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'modal-tab-btn' + (subj === activeArchiveSubject ? ' active' : '');
-        btn.textContent = subj === 'ALL' ? 'Все предметы' : subj;
+        btn.textContent = subj === 'ALL' ? 'Все' : subj;
         btn.addEventListener('click', () => {
           activeArchiveSubject = subj;
           renderArchiveModal();
@@ -1881,14 +1849,13 @@
         : hiddenPractices.filter(p => p.subject === activeArchiveSubject);
 
       if (filtered.length === 0) {
-        body.innerHTML = '<div class="empty-state" style="border:none;">Прошедших практик пока нет.</div>';
+        body.innerHTML = '<div class="empty-state" style="border:none;">Прошедших тем пока нет</div>';
         return;
       }
 
       body.innerHTML = '';
       filtered.forEach(practice => {
-        // По умолчанию прошедшие практики свёрнуты, чтобы не занимали много места
-        const isOpen = collapsedArchive.has(practice.id);
+        const isOpen = openArchivePractices.has(practice.id);
         const topics = appState.topics
           .filter(t => t.practiceId === practice.id)
           .sort((a, b) => a.number - b.number);
@@ -1897,7 +1864,7 @@
         card.className = 'practice-card' + (isOpen ? '' : ' collapsed');
 
         const unhideBtn = currentUser.isAdmin
-          ? `<button type="button" class="btn-show-practice" data-show-id="${escapeHtml(practice.id)}">Показать</button>`
+          ? `<button type="button" class="btn-show" data-show-id="${escapeHtml(practice.id)}">Показать</button>`
           : '';
 
         card.innerHTML = `
@@ -1905,7 +1872,7 @@
             <div class="practice-header-left">
               ${ICON_CHEVRON}
               <div>
-                <div style="font-size:12px;color:var(--text-muted);margin-bottom:2px;">${escapeHtml(practice.subject)}</div>
+                <div class="practice-sub">${escapeHtml(practice.subject)}</div>
                 <div class="practice-title">${escapeHtml(practice.title)}</div>
               </div>
             </div>
@@ -1924,10 +1891,10 @@
         header.addEventListener('click', (e) => {
           if (e.target.closest('button')) return;
           const id = header.getAttribute('data-archive-toggle');
-          if (collapsedArchive.has(id)) {
-            collapsedArchive.delete(id);
+          if (openArchivePractices.has(id)) {
+            openArchivePractices.delete(id);
           } else {
-            collapsedArchive.add(id);
+            openArchivePractices.add(id);
           }
           header.closest('.practice-card').classList.toggle('collapsed');
         });
@@ -1950,13 +1917,13 @@
 
       errBox.classList.add('hidden');
       if (!/^\d{4}$/.test(oldPin) || !/^\d{4}$/.test(newPin)) {
-        errBox.textContent = 'Оба PIN-кода должны состоять из 4 цифр.';
+        errBox.textContent = 'Нужно по 4 цифры';
         errBox.classList.remove('hidden');
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Сохранение…';
+      submitBtn.textContent = '...';
 
       try {
         const data = await apiPost({
@@ -1969,7 +1936,7 @@
 
         if (handleAuthExpired(data)) return;
         if (!data.ok) {
-          errBox.textContent = data.error || 'Не удалось сменить пароль.';
+          errBox.textContent = data.error || 'Не удалось сменить пароль';
           errBox.classList.remove('hidden');
           return;
         }
@@ -1979,9 +1946,9 @@
         $('oldPinInput').value = '';
         $('newPinInput').value = '';
         closeModal('changePinModal');
-        showToast('PIN-код успешно изменён');
+        showToast('Пароль изменён');
       } catch (err) {
-        errBox.textContent = 'Ошибка связи с сервером.';
+        errBox.textContent = 'Ошибка соединения';
         errBox.classList.remove('hidden');
       } finally {
         submitBtn.disabled = false;
@@ -1989,7 +1956,7 @@
       }
     }
 
-    // ===== SYNC & INIT =====
+    // ===== СИНХРОНИЗАЦИЯ И СТАРТ =====
     async function refreshState(silent = false) {
       const btn = $('refreshBtn');
       if (!silent) btn.classList.add('spinning');
@@ -2000,9 +1967,10 @@
           lastSyncAt = Date.now();
           if (currentUser && !data.sessionValid) {
             clearAuth();
+            enteredPin = '';
             populateStudentsDropdown();
             showScreen('authScreen');
-            showToast('Сессия устарела, войдите снова.', true);
+            showToast('Сессия устарела, войдите снова', true);
             return;
           }
           if (currentUser) {
@@ -2011,10 +1979,10 @@
           } else {
             populateStudentsDropdown();
           }
-          if (!silent) showToast('Список обновлён');
+          if (!silent) showToast('Обновлено');
         }
       } catch (err) {
-        if (!silent) showToast('Не удалось обновить данные.', true);
+        if (!silent) showToast('Не удалось обновить', true);
       } finally {
         btn.classList.remove('spinning');
       }
@@ -2022,17 +1990,13 @@
 
     async function initApp() {
       initTheme();
-
-      if (!API_URL || API_URL.includes('ВСТАВЬТЕ_СЮДА')) {
-        showScreen('setupScreen');
-        return;
-      }
+      showScreen('skeletonScreen');
 
       const saved = loadSavedAuth();
       try {
         const data = await apiGet(saved);
         if (!data.ok || !data.state) {
-          throw new Error(data.error || 'Некорректный ответ сервера');
+          throw new Error(data.error || 'Ошибка сервера');
         }
 
         appState = data.state;
@@ -2051,32 +2015,56 @@
           showScreen('authScreen');
         }
       } catch (err) {
-        $('loaderText').textContent = 'Не удалось загрузить данные. Проверьте ссылку API_URL и доступ к скрипту, затем обновите страницу.';
+        $('loaderText').textContent = 'Не удалось загрузить данные. Обновите страницу.';
       }
     }
 
-    // ===== EVENT LISTENERS =====
     document.addEventListener('DOMContentLoaded', () => {
       $('themeBtn').addEventListener('click', toggleTheme);
       $('authThemeBtn').addEventListener('click', toggleTheme);
 
-      $('togglePinVis').innerHTML = ICON_EYE;
-      $('togglePinVis').addEventListener('click', () => {
-        const inp = $('pinInput');
-        const isPass = inp.type === 'password';
-        inp.type = isPass ? 'text' : 'password';
-        $('togglePinVis').innerHTML = isPass ? ICON_EYE_OFF : ICON_EYE;
-      });
-
-      filterDigitsInput($('pinInput'));
       filterDigitsInput($('oldPinInput'));
       filterDigitsInput($('newPinInput'));
 
-      $('studentSelect').addEventListener('change', updateAuthHint);
+      $('studentSelect').addEventListener('change', () => {
+        enteredPin = '';
+        updateAuthUI();
+      });
+
+      $('numpad').addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        const digit = btn.getAttribute('data-digit');
+        const action = btn.getAttribute('data-action');
+        if (digit !== null) appendPinDigit(digit);
+        else if (action === 'back') removePinDigit();
+        else if (action === 'clear') clearPinDigits();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!$('authScreen').classList.contains('hidden')) {
+          if (e.key >= '0' && e.key <= '9') {
+            e.preventDefault();
+            appendPinDigit(e.key);
+          } else if (e.key === 'Backspace') {
+            e.preventDefault();
+            removePinDigit();
+          } else if (e.key === 'Enter' && !$('authSubmitBtn').disabled) {
+            e.preventDefault();
+            handleAuthSubmit();
+          }
+          return;
+        }
+
+        if (e.key === 'Escape') {
+          closeProfileMenu();
+          document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.add('hidden'));
+        }
+      });
+
       $('authForm').addEventListener('submit', handleAuthSubmit);
       $('changePinForm').addEventListener('submit', handleChangePinSubmit);
 
-      // Профиль-меню
       $('profileBtn').addEventListener('click', (e) => {
         e.stopPropagation();
         const menu = $('profileMenu');
@@ -2085,9 +2073,7 @@
       });
 
       document.addEventListener('click', (e) => {
-        if (!e.target.closest('#profileWrap')) {
-          closeProfileMenu();
-        }
+        if (!e.target.closest('#profileWrap')) closeProfileMenu();
       });
 
       $('menuMyReports').addEventListener('click', () => {
@@ -2100,64 +2086,53 @@
         openModal('archiveModal');
       });
 
-      $('menuChangePin').addEventListener('click', () => {
-        $('oldPinInput').value = '';
-        $('newPinInput').value = '';
-        $('changePinError').classList.add('hidden');
+      $('menuChangePin').addEventListener('нажмите', () => {
+        $('oldPinInput').ценить = '';
+        $('newPinInput').ценить = '';
+        $('changePinError').список классов.добавлять('скрытый');
         openModal('changePinModal');
       });
 
-      $('menuLogout').addEventListener('click', () => {
-        closeProfileMenu();
+      $('менюВыход').addEventListener('нажмите', () => {
+        закрытьПрофильМеню();
         clearAuth();
-        populateStudentsDropdown();
-        showScreen('authScreen');
+        введенОтказ = '';
+        заполнитьСтудентыВыпадающий список();
+        показать экран('authScreen');
       });
 
-      // Фильтр «Только свободные»
-      $('freeOnlyBtn').addEventListener('click', () => {
-        freeOnly = !freeOnly;
-        $('freeOnlyBtn').classList.toggle('active', freeOnly);
-        renderPractices();
+      $('freeOnlyBtn').addEventListener('нажмите', () => {
+        бесплатноТолько = !бесплатноТолько;
+        $('freeOnlyBtn').список классов.переключатель('активный', бесплатноТолько);
+        рендерПрактики();
       });
 
-      // Обновление
-      $('refreshBtn').addEventListener('click', () => refreshState(false));
+      $('refreshBtn').addEventListener('нажмите', () => refreshState(ложный));
 
-      // Подтверждение скрытия практики
-      $('confirmHideBtn').addEventListener('click', () => {
-        if (pendingHidePracticeId) {
-          handleTogglePracticeHidden(pendingHidePracticeId, true, $('confirmHideBtn'));
+      $('подтвердитьHideBtn').addEventListener('нажмите', () => {
+        если (ожиданиеСкрытьИдентификаторПрактики) {
+          handleTogglePracticeСкрытый(ожиданиеСкрытьИдентификаторПрактики, истинный, $('подтвердитьHideBtn'));
         }
       });
 
-      // Закрытие модалок
-      document.querySelectorAll('[data-close]').forEach(btn => {
-        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+      документ.querySelectorAll('[данные-закрыть]').дляКаждого(бтн => {
+        бтн.addEventListener('нажмите', () => закрытьМодальный(бтн.получитьАтрибут(«закрытие данных»)));
       });
 
-      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
-        backdrop.addEventListener('click', (e) => {
-          if (e.target === backdrop) backdrop.classList.add('hidden');
+      документ.querySelectorAll('.модальный-фон').дляКаждого(фон => {
+        фон.addEventListener('нажмите', (e) => {
+          если (e.цель === фон) фон.список классов.добавлять('скрытый');
         });
       });
 
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeProfileMenu();
-          document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.add('hidden'));
-        }
-      });
-
-      // Тихое автообновление при возврате во вкладку
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && currentUser && Date.now() - lastSyncAt > 15000) {
-          refreshState(true);
+      документ.addEventListener(«изменение видимости», () => {
+        если (!документ.скрытый && текущийПользователь && Дата.сейчас() - lastSyncAt > 15000) {
+          refreshState(истинный);
         }
       });
 
       initApp();
     });
-  </script>
-</body>
-</html>
+  </сценарий>
+</тело>
+    </html>
