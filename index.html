@@ -1,14 +1,23 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Доклады</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111113'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'>Д</text></svg>" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('doklady_theme_v2');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
+      color-scheme: light;
       --bg: #f5f5f5;
       --surface: #ffffff;
       --surface-2: #efefef;
@@ -42,7 +51,41 @@
       --r-sm: 8px;
     }
 
-    [data-theme="dark"] {
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0c0c0e;
+        --surface: #141417;
+        --surface-2: #1e1e22;
+        --surface-hover: #1b1b1f;
+        --border: #27272c;
+        --border-strong: #3c3c44;
+
+        --text: #f4f4f5;
+        --text-2: #a1a1aa;
+        --text-3: #71717a;
+
+        --accent: #f4f4f5;
+        --accent-hover: #d4d4d8;
+        --accent-ink: #0c0c0e;
+        --accent-soft: #232328;
+
+        --taken-bg: #1c1c20;
+        --taken-border: #2e2e35;
+        --taken-text: #d4d4d8;
+
+        --mine-bg: #1b1b1f;
+
+        --danger: #e5484d;
+        --danger-hover: #cc363b;
+        --danger-soft: #2c1618;
+
+        --skel: #222227;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
       --bg: #0c0c0e;
       --surface: #141417;
       --surface-2: #1e1e22;
@@ -79,7 +122,7 @@
     }
 
     body {
-      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
@@ -270,11 +313,20 @@
       gap: 14px;
     }
 
-    .skel-status {
+    .skel-status-box {
+      max-width: 400px;
+      margin: 14px auto 0;
+      padding: 0 16px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skel-status {
       font-size: 13px;
-      color: var(--text-3);
-      margin-top: 12px;
+      color: var(--text-2);
     }
 
     /* ===== AUTH SCREEN WITH NUMPAD ===== */
@@ -364,7 +416,6 @@
       text-align: center;
     }
 
-    /* 4 visible PIN boxes */
     .pin-boxes {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -397,7 +448,6 @@
       background-color: var(--surface);
     }
 
-    /* Numpad */
     .numpad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1043,7 +1093,10 @@
       <div class="skel" style="height:170px;width:100%;"></div>
       <div class="skel" style="height:46px;width:100%;"></div>
     </div>
-    <div id="loaderText" class="skel-status">Загрузка...</div>
+    <div class="skel-status-box">
+      <div id="loaderText" class="skel-status">Загрузка...</div>
+      <button type="button" id="retryBtn" class="btn-secondary hidden">Повторить</button>
+    </div>
   </div>
 
   <!-- ЭКРАН АВТОРИЗАЦИИ -->
@@ -1222,7 +1275,7 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzqP8iAyMVhSMIHZWjQna4sFl2hTT1_sE__FU348gDSStUAgF4OvWdPK9lR1YsRYvhTAw/exec';
 
     const STORAGE_AUTH_KEY = 'doklady_auth_v1';
-    const STORAGE_THEME_KEY = 'doklady_theme_v1';
+    const STORAGE_THEME_KEY = 'doklady_theme_v2';
 
     let appState = {
       students: [],
@@ -1274,24 +1327,26 @@
       });
     }
 
-    // ===== ТЕМА =====
-    function initTheme() {
-      const saved = localStorage.getItem(STORAGE_THEME_KEY);
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+    // ===== ТЕМА (СИСТЕМНАЯ ПО УМОЛЧАНИЮ, СОХРАНЯЕТСЯ ТОЛЬКО ПО КЛИКУ) =====
+    function getEffectiveTheme() {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || attr === 'light') return attr;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
 
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem(STORAGE_THEME_KEY, theme);
-      const icon = theme === 'dark' ? ICON_SUN : ICON_MOON;
+    function updateThemeIcons() {
+      const icon = getEffectiveTheme() === 'dark' ? ICON_SUN : ICON_MOON;
       $('themeBtn').innerHTML = icon;
       $('authThemeBtn').innerHTML = icon;
     }
 
     function toggleTheme() {
-      const current = document.documentElement.getAttribute('data-theme') || 'light';
-      applyTheme(current === 'dark' ? 'light' : 'dark');
+      const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem(STORAGE_THEME_KEY, next);
+      } catch (e) {}
+      updateThemeIcons();
     }
 
     // ===== ХРАНИЛИЩЕ =====
@@ -1306,39 +1361,53 @@
     }
 
     function saveAuth(userObj) {
-      localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify({
-        name: userObj.name,
-        token: userObj.token
-      }));
+      try {
+        localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify({
+          name: userObj.name,
+          token: userObj.token
+        }));
+      } catch (e) {}
     }
 
     function clearAuth() {
-      localStorage.removeItem(STORAGE_AUTH_KEY);
+      try {
+        localStorage.removeItem(STORAGE_AUTH_KEY);
+      } catch (e) {}
       currentUser = null;
     }
 
-    // ===== API =====
+    // ===== API С ТАЙМАУТОМ =====
+    async function fetchWithTimeout(url, options, timeoutMs = 12000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function apiGet(savedAuth) {
       const url = new URL(API_URL);
       if (savedAuth && savedAuth.name && savedAuth.token) {
         url.searchParams.set('name', savedAuth.name);
         url.searchParams.set('token', savedAuth.token);
       }
-      const res = await fetch(url.toString(), {
+      const res = await fetchWithTimeout(url.toString(), {
         method: 'GET',
         redirect: 'follow'
-      });
+      }, 12000);
       if (!res.ok) throw new Error('Ошибка сети (' + res.status + ')');
       return res.json();
     }
 
     async function apiPost(payload) {
-      const res = await fetch(API_URL, {
+      const res = await fetchWithTimeout(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload),
         redirect: 'follow'
-      });
+      }, 15000);
       if (!res.ok) throw new Error('Ошибка сети (' + res.status + ')');
       return res.json();
     }
@@ -1489,7 +1558,10 @@
         renderPinBoxes();
         enterApp();
       } catch (err) {
-        errBox.textContent = 'Ошибка соединения. Попробуйте снова.';
+        console.error('Auth error:', err);
+        errBox.textContent = err && err.name === 'AbortError'
+          ? 'Сервер не отвечает. Попробуйте ещё раз.'
+          : 'Ошибка соединения. Попробуйте снова.';
         errBox.classList.remove('hidden');
       } finally {
         updateAuthUI();
@@ -1714,6 +1786,7 @@
         }
         showToast('Доклад выбран');
       } catch (err) {
+        console.error('Select error:', err);
         btnEl.disabled = false;
         btnEl.textContent = orig;
         showToast('Ошибка соединения', true);
@@ -1746,6 +1819,7 @@
         }
         showToast('Выбор отменён');
       } catch (err) {
+        console.error('Cancel error:', err);
         btnEl.disabled = false;
         btnEl.textContent = orig;
         showToast('Ошибка соединения', true);
@@ -1781,6 +1855,7 @@
         }
         showToast(hidden ? 'Практика скрыта' : 'Практика возвращена');
       } catch (err) {
+        console.error('Hide error:', err);
         showToast('Ошибка соединения', true);
       } finally {
         if (btnEl) {
@@ -1948,6 +2023,7 @@
         closeModal('changePinModal');
         showToast('Пароль изменён');
       } catch (err) {
+        console.error('Change PIN error:', err);
         errBox.textContent = 'Ошибка соединения';
         errBox.classList.remove('hidden');
       } finally {
@@ -1982,6 +2058,7 @@
           if (!silent) showToast('Обновлено');
         }
       } catch (err) {
+        console.error('Refresh error:', err);
         if (!silent) showToast('Не удалось обновить', true);
       } finally {
         btn.classList.remove('spinning');
@@ -1989,14 +2066,16 @@
     }
 
     async function initApp() {
-      initTheme();
+      updateThemeIcons();
+      $('loaderText').textContent = 'Загрузка...';
+      $('retryBtn').classList.add('hidden');
       showScreen('skeletonScreen');
 
       const saved = loadSavedAuth();
       try {
         const data = await apiGet(saved);
         if (!data.ok || !data.state) {
-          throw new Error(data.error || 'Ошибка сервера');
+          throw new Error(data.error || 'Некорректный ответ сервера');
         }
 
         appState = data.state;
@@ -2015,13 +2094,27 @@
           showScreen('authScreen');
         }
       } catch (err) {
-        $('loaderText').textContent = 'Не удалось загрузить данные. Обновите страницу.';
+        console.error('Init error:', err);
+        const msg = err && err.name === 'AbortError'
+          ? 'Сервер Google не ответил за 12 секунд. Проверьте сеть или VPN.'
+          : 'Ошибка загрузки: ' + (err && err.message ? err.message : 'неизвестная ошибка');
+        $('loaderText').textContent = msg;
+        $('retryBtn').classList.remove('hidden');
       }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       $('themeBtn').addEventListener('click', toggleTheme);
       $('authThemeBtn').addEventListener('click', toggleTheme);
+      $('retryBtn').addEventListener('click', initApp);
+
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+          try {
+            if (!localStorage.getItem(STORAGE_THEME_KEY)) updateThemeIcons();
+          } catch (e) {}
+        });
+      }
 
       filterDigitsInput($('oldPinInput'));
       filterDigitsInput($('newPinInput'));
@@ -2086,53 +2179,53 @@
         openModal('archiveModal');
       });
 
-      $('menuChangePin').addEventListener('нажмите', () => {
-        $('oldPinInput').ценить = '';
-        $('newPinInput').ценить = '';
-        $('changePinError').список классов.добавлять('скрытый');
+      $('menuChangePin').addEventListener('click', () => {
+        $('oldPinInput').value = '';
+        $('newPinInput').value = '';
+        $('changePinError').classList.add('hidden');
         openModal('changePinModal');
       });
 
-      $('менюВыход').addEventListener('нажмите', () => {
-        закрытьПрофильМеню();
+      $('menuLogout').addEventListener('click', () => {
+        closeProfileMenu();
         clearAuth();
-        введенОтказ = '';
-        заполнитьСтудентыВыпадающий список();
-        показать экран('authScreen');
+        enteredPin = '';
+        populateStudentsDropdown();
+        showScreen('authScreen');
       });
 
-      $('freeOnlyBtn').addEventListener('нажмите', () => {
-        бесплатноТолько = !бесплатноТолько;
-        $('freeOnlyBtn').список классов.переключатель('активный', бесплатноТолько);
-        рендерПрактики();
+      $('freeOnlyBtn').addEventListener('click', () => {
+        freeOnly = !freeOnly;
+        $('freeOnlyBtn').classList.toggle('active', freeOnly);
+        renderPractices();
       });
 
-      $('refreshBtn').addEventListener('нажмите', () => refreshState(ложный));
+      $('refreshBtn').addEventListener('click', () => refreshState(false));
 
-      $('подтвердитьHideBtn').addEventListener('нажмите', () => {
-        если (ожиданиеСкрытьИдентификаторПрактики) {
-          handleTogglePracticeСкрытый(ожиданиеСкрытьИдентификаторПрактики, истинный, $('подтвердитьHideBtn'));
+      $('confirmHideBtn').addEventListener('click', () => {
+        if (pendingHidePracticeId) {
+          handleTogglePracticeHidden(pendingHidePracticeId, true, $('confirmHideBtn'));
         }
       });
 
-      документ.querySelectorAll('[данные-закрыть]').дляКаждого(бтн => {
-        бтн.addEventListener('нажмите', () => закрытьМодальный(бтн.получитьАтрибут(«закрытие данных»)));
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
       });
 
-      документ.querySelectorAll('.модальный-фон').дляКаждого(фон => {
-        фон.addEventListener('нажмите', (e) => {
-          если (e.цель === фон) фон.список классов.добавлять('скрытый');
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.add('hidden');
         });
       });
 
-      документ.addEventListener(«изменение видимости», () => {
-        если (!документ.скрытый && текущийПользователь && Дата.сейчас() - lastSyncAt > 15000) {
-          refreshState(истинный);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && currentUser && Date.now() - lastSyncAt > 15000) {
+          refreshState(true);
         }
       });
 
       initApp();
     });
-  </сценарий>
-</тело>
-    </html>
+  </script>
+</body>
+</html>
